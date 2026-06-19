@@ -1,2 +1,6 @@
 /.venv/
-/dataset/
+/UI/node_modules/
+/UI/.next/
+/UI/tsconfig.tsbuildinfo
+__pycache__/
+*.pyc
