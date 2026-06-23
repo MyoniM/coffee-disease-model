@@ -10,6 +10,7 @@ An explainable coffee leaf disease detection project. The notebook trains and ev
 - Saves the trained PyTorch model to `coffee_disease_model.pth`.
 - Serves predictions through a FastAPI backend.
 - Provides a polished Next.js diagnosis UI and a `/presentation` page for project defense.
+- Adds a `/learn` teaching page that explains the model, libraries, and system flow in non-technical language.
 - Includes Grad-CAM heatmaps to show which image regions influenced the prediction.
 
 ## Project Structure
@@ -20,6 +21,7 @@ coffee-disease/
 │   └── api.py                 # FastAPI prediction service
 ├── UI/
 │   ├── app/page.tsx           # Main diagnosis UI
+│   ├── app/learn/             # Non-technical teaching page
 │   ├── app/presentation/      # Presentation/explanation page
 │   └── app/api/predict/       # Next.js proxy to FastAPI backend
 ├── code.ipynb                 # Training, evaluation, charts, Grad-CAM notebook
@@ -134,6 +136,12 @@ Presentation page:
 
 ```text
 http://localhost:3000/presentation
+```
+
+Teaching page:
+
+```text
+http://localhost:3000/learn
 ```
 
 By default, the UI proxies predictions to:

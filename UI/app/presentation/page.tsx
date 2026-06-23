@@ -6,32 +6,41 @@ const workflowSteps = [
   {
     number: "01",
     title: "Collect Images",
-    summary: "Coffee leaf photos are organized into class folders for supervised learning.",
-    detail: "PyTorch ImageFolder reads the folder name as the label, so the dataset structure becomes the source of truth for class names.",
+    summary:
+      "Coffee leaf photos are organized into class folders for supervised learning.",
+    detail:
+      "PyTorch ImageFolder reads the folder name as the label, so the dataset structure becomes the source of truth for class names.",
   },
   {
     number: "02",
     title: "Preprocess",
-    summary: "Every image is resized to 128 x 128, converted to a tensor, and normalized.",
-    detail: "Training uses random augmentation. Testing uses deterministic transforms so the same image always produces the same input.",
+    summary:
+      "Every image is resized to 128 x 128, converted to a tensor, and normalized.",
+    detail:
+      "Training uses random augmentation. Testing uses deterministic transforms so the same image always produces the same input.",
   },
   {
     number: "03",
     title: "Train CNN",
-    summary: "A convolutional neural network learns visual patterns for each disease class.",
-    detail: "Convolution layers extract image features, pooling reduces spatial size, and a linear classifier converts features into class scores.",
+    summary:
+      "A convolutional neural network learns visual patterns for each disease class.",
+    detail:
+      "Convolution layers extract image features, pooling reduces spatial size, and a linear classifier converts features into class scores.",
   },
   {
     number: "04",
     title: "Evaluate",
-    summary: "The test folder measures how well the model performs on unseen images.",
-    detail: "Accuracy gives overall correctness. Precision and recall explain mistakes per class and are better for disease diagnosis.",
+    summary:
+      "The test folder measures how well the model performs on unseen images.",
+    detail:
+      "Accuracy gives overall correctness. Precision and recall explain mistakes per class and are better for disease diagnosis.",
   },
   {
     number: "05",
     title: "Explain",
     summary: "Grad-CAM creates a heatmap showing where the CNN focused.",
-    detail: "This helps demonstrate whether the model looked at disease marks on the leaf instead of irrelevant background details.",
+    detail:
+      "This helps demonstrate whether the model looked at disease marks on the leaf instead of irrelevant background details.",
   },
 ]
 
@@ -120,7 +129,7 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+      <p className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
         {eyebrow}
       </p>
       <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">
@@ -164,7 +173,16 @@ export default function PresentationPage() {
             Final year project presentation
           </div>
           <div className="flex gap-2">
-            <Link href="/" className={buttonVariants({ variant: "outline", size: "lg" })}>
+            <Link
+              href="/learn"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
+              Learn page
+            </Link>
+            <Link
+              href="/"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
               Open diagnosis UI
             </Link>
           </div>
@@ -172,7 +190,7 @@ export default function PresentationPage() {
 
         <div className="mx-auto grid max-w-7xl gap-10 py-16 lg:grid-cols-[1fr_0.85fr] lg:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-primary">
+            <p className="text-sm font-semibold tracking-[0.35em] text-primary uppercase">
               Coffee disease classifier
             </p>
             <h1 className="mt-5 max-w-4xl text-5xl font-semibold tracking-tight sm:text-7xl">
@@ -200,13 +218,15 @@ export default function PresentationPage() {
             <div className="rounded-[1.5rem] bg-zinc-950 p-5 text-zinc-50">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.25em] text-emerald-300">
+                  <p className="text-xs tracking-[0.25em] text-emerald-300 uppercase">
                     Model output
                   </p>
                   <h2 className="mt-2 text-3xl font-semibold">Leaf rust</h2>
                 </div>
                 <div className="rounded-2xl bg-white px-4 py-3 text-right text-zinc-950">
-                  <p className="text-xs font-medium text-zinc-500">Confidence</p>
+                  <p className="text-xs font-medium text-zinc-500">
+                    Confidence
+                  </p>
                   <p className="text-3xl font-semibold">91%</p>
                 </div>
               </div>
@@ -223,7 +243,9 @@ export default function PresentationPage() {
                       <span>{value}</span>
                     </div>
                     <div className="h-2 rounded-full bg-white/10">
-                      <div className={`h-full rounded-full bg-emerald-400 ${width}`} />
+                      <div
+                        className={`h-full rounded-full bg-emerald-400 ${width}`}
+                      />
                     </div>
                   </div>
                 ))}
@@ -290,7 +312,7 @@ export default function PresentationPage() {
       <section className="px-4 py-14 sm:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1fr] lg:items-start">
           <div className="sticky top-8 rounded-3xl border bg-card p-6 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+            <p className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
               Dataset structure
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">
@@ -335,12 +357,29 @@ export default function PresentationPage() {
           <div className="mt-10 grid gap-5 lg:grid-cols-4">
             {[
               ["Input", "3 x 128 x 128", "RGB image resized to a fixed shape."],
-              ["Conv + ELU", "32 feature maps", "Detects low-level patterns such as edges, spots, and color changes."],
-              ["Conv + ELU", "64 feature maps", "Builds stronger disease-specific visual features."],
-              ["Linear Head", "4 class scores", "Produces one score for each coffee leaf class."],
+              [
+                "Conv + ELU",
+                "32 feature maps",
+                "Detects low-level patterns such as edges, spots, and color changes.",
+              ],
+              [
+                "Conv + ELU",
+                "64 feature maps",
+                "Builds stronger disease-specific visual features.",
+              ],
+              [
+                "Linear Head",
+                "4 class scores",
+                "Produces one score for each coffee leaf class.",
+              ],
             ].map(([title, value, description]) => (
-              <article key={title} className="rounded-3xl border bg-card p-6 shadow-sm">
-                <p className="text-sm font-medium text-muted-foreground">{title}</p>
+              <article
+                key={title}
+                className="rounded-3xl border bg-card p-6 shadow-sm"
+              >
+                <p className="text-sm font-medium text-muted-foreground">
+                  {title}
+                </p>
                 <h3 className="mt-2 text-2xl font-semibold">{value}</h3>
                 <p className="mt-4 text-sm leading-6 text-muted-foreground">
                   {description}
@@ -371,7 +410,7 @@ export default function PresentationPage() {
       <section className="px-4 py-14 sm:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+            <p className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
               Evaluation
             </p>
             <h2 className="mt-3 text-4xl font-semibold tracking-tight">
@@ -384,9 +423,14 @@ export default function PresentationPage() {
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               {metrics.map((metric) => (
-                <div key={metric.label} className="rounded-2xl border bg-card p-4 shadow-sm">
+                <div
+                  key={metric.label}
+                  className="rounded-2xl border bg-card p-4 shadow-sm"
+                >
                   <div className={`mb-4 h-2 rounded-full ${metric.color}`} />
-                  <p className="text-sm text-muted-foreground">{metric.label}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {metric.label}
+                  </p>
                   <p className="mt-1 text-3xl font-semibold">{metric.value}</p>
                 </div>
               ))}
@@ -397,7 +441,8 @@ export default function PresentationPage() {
               <div>
                 <h3 className="text-xl font-semibold">Recall by class</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Higher recall means fewer true examples of that class were missed.
+                  Higher recall means fewer true examples of that class were
+                  missed.
                 </p>
               </div>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium">
@@ -409,7 +454,9 @@ export default function PresentationPage() {
                 <div key={item.label}>
                   <div className="mb-2 flex justify-between text-sm">
                     <span className="font-medium">{item.label}</span>
-                    <span className="text-muted-foreground">{item.value.toFixed(2)}%</span>
+                    <span className="text-muted-foreground">
+                      {item.value.toFixed(2)}%
+                    </span>
                   </div>
                   <div className="h-3 overflow-hidden rounded-full bg-muted">
                     <div
@@ -466,18 +513,20 @@ export default function PresentationPage() {
               </div>
               <h3 className="mt-5 text-xl font-semibold">Heatmap</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Warmer regions contributed more strongly to the selected class score.
+                Warmer regions contributed more strongly to the selected class
+                score.
               </p>
             </article>
             <article className="rounded-3xl border bg-card p-5 shadow-sm">
               <div className="relative flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-100 to-lime-200">
                 <div className="h-40 w-24 rotate-6 rounded-[50%] bg-emerald-500 shadow-inner" />
-                <div className="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-2 -translate-y-3 rounded-full bg-red-500/55 blur-md" />
-                <div className="absolute left-[47%] top-[56%] h-12 w-12 rounded-full bg-yellow-300/70 blur-sm" />
+                <div className="absolute top-1/2 left-1/2 h-20 w-20 -translate-x-2 -translate-y-3 rounded-full bg-red-500/55 blur-md" />
+                <div className="absolute top-[56%] left-[47%] h-12 w-12 rounded-full bg-yellow-300/70 blur-sm" />
               </div>
               <h3 className="mt-5 text-xl font-semibold">Overlay</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                The best presentation view combines the heatmap with the original image.
+                The best presentation view combines the heatmap with the
+                original image.
               </p>
             </article>
           </div>
@@ -488,33 +537,34 @@ export default function PresentationPage() {
         <div className="mx-auto max-w-7xl rounded-[2rem] border bg-zinc-950 p-8 text-zinc-50 shadow-xl sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-emerald-300">
+              <p className="text-xs font-semibold tracking-[0.3em] text-emerald-300 uppercase">
                 Final system
               </p>
               <h2 className="mt-3 text-4xl font-semibold tracking-tight">
                 Notebook results become a usable web application.
               </h2>
               <p className="mt-4 text-sm leading-7 text-zinc-300">
-                The saved PyTorch model powers the diagnosis UI. The user uploads
-                a leaf image, the backend applies the same preprocessing, the
-                model predicts class probabilities, and the UI displays the result,
-                confidence, explanation, and farmer guidance.
+                The saved PyTorch model powers the diagnosis UI. The user
+                uploads a leaf image, the backend applies the same
+                preprocessing, the model predicts class probabilities, and the
+                UI displays the result, confidence, explanation, and farmer
+                guidance.
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-4">
-              {[
-                "Upload image",
-                "Preprocess",
-                "Predict",
-                "Explain result",
-              ].map((item, index) => (
-                <div key={item} className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                  <p className="text-sm font-semibold text-emerald-300">
-                    {(index + 1).toString().padStart(2, "0")}
-                  </p>
-                  <p className="mt-3 text-lg font-semibold">{item}</p>
-                </div>
-              ))}
+              {["Upload image", "Preprocess", "Predict", "Explain result"].map(
+                (item, index) => (
+                  <div
+                    key={item}
+                    className="rounded-2xl border border-white/10 bg-white/5 p-4"
+                  >
+                    <p className="text-sm font-semibold text-emerald-300">
+                      {(index + 1).toString().padStart(2, "0")}
+                    </p>
+                    <p className="mt-3 text-lg font-semibold">{item}</p>
+                  </div>
+                )
+              )}
             </div>
           </div>
         </div>

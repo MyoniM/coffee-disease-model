@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { type ChangeEvent, type DragEvent, useMemo, useState } from "react"
 import {
   PolarAngleAxis,
@@ -10,7 +11,7 @@ import {
   ResponsiveContainer,
 } from "recharts"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 
 const diseaseGuidance = {
   Cerscospora: {
@@ -101,7 +102,9 @@ export default function Page() {
       method: "POST",
       body: formData,
     })
-    const data = (await response.json()) as PredictionResponse | { detail?: string }
+    const data = (await response.json()) as
+      | PredictionResponse
+      | { detail?: string }
 
     if (!response.ok) {
       throw new Error(
@@ -169,6 +172,20 @@ export default function Page() {
                 top alternatives, and practical next steps for the farmer.
               </p>
             </div>
+          </div>
+          <div className="flex flex-wrap gap-2 lg:justify-end">
+            <Link
+              href="/learn"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
+              Learn the model
+            </Link>
+            <Link
+              href="/presentation"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
+              Presentation
+            </Link>
           </div>
         </section>
 
@@ -277,7 +294,9 @@ export default function Page() {
 
             <div className="rounded-3xl border bg-card p-6 shadow-sm">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold">Class confidence radar</h3>
+                <h3 className="text-lg font-semibold">
+                  Class confidence radar
+                </h3>
                 <span className="text-xs text-muted-foreground">
                   {result ? "Live model output" : "No prediction yet"}
                 </span>
@@ -289,10 +308,17 @@ export default function Page() {
                       <ResponsiveContainer width="100%" height="100%">
                         <RadarChart data={radarData} outerRadius="72%">
                           <PolarGrid gridType="polygon" />
-                          <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} />
+                          <PolarRadiusAxis
+                            angle={90}
+                            domain={[0, 100]}
+                            tick={false}
+                          />
                           <PolarAngleAxis
                             dataKey="disease"
-                            tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
+                            tick={{
+                              fill: "var(--muted-foreground)",
+                              fontSize: 12,
+                            }}
                           />
                           <Radar
                             dataKey="confidence"
